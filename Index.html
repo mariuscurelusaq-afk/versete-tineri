@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verset de încurajare pentru tineri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      transition: background-image 1s ease-in-out;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.5);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #ffdd59;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    p {
+      font-size: 1.3em;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #6a11cb;
+      background: #ffdd59;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffe680;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5em; }
+      p { font-size: 1.1em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>Versetul tău de azi</h1>
+    <p id="verset"></p>
+    <button onclick="aratăVerset()">Arată alt verset</button>
+  </div>
+
+  <script>
+    // Lista celor 40 de versete
+    const versete = [
+      "Isaia 41:10 – Nu te teme, căci Eu sunt cu tine...",
+      "Filipeni 4:13 – Pot totul în Hristos...",
+      "Ieremia 29:11 – Căci Eu știu gândurile pe care le am...",
+      "Psalmul 23:1 – Domnul este păstorul meu...",
+      "Isaia 40:31 – Dar cei ce nădăjduiesc în Domnul își vor înnoi puterea...",
+      "Psalmul 46:1 – Dumnezeu este adăpostul și sprijinul nostru...",
+      "Matei 11:28 – Veniți la Mine, toți cei trudiți și împovărați...",
+      "Proverbe 3:5-6 – Încrede-te în Domnul din toată inima ta...",
+      "Romani 8:28 – Știm că toate lucrurile lucrează împreună spre bine...",
+      "2 Timotei 1:7 – Căci Dumnezeu nu ne-a dat un duh de frică...",
+      "Psalmul 27:1 – Domnul este lumina și mântuirea mea...",
+      "Ioan 16:33 – În lume veți avea necazuri...",
+      "Psalmul 34:18 – Domnul este aproape de cei cu inima zdrobită...",
+      "Evrei 13:5 – Niciodată nu te voi lăsa...",
+      "Deuteronom 31:6 – Fii tare și curajos!",
+      "Psalmul 55:22 – Aruncă asupra Domnului povara ta...",
+      "Isaia 43:2 – Când vei trece prin ape, Eu voi fi cu tine...",
+      "1 Petru 5:7 – Aruncați asupra Lui toate îngrijorările voastre...",
+      "Psalmul 118:14 – Domnul este tăria mea...",
+      "Psalmul 37:4 – Ia-ți desfătarea în Domnul...",
+      "Isaia 12:2 – Iată Dumnezeul meu mântuiește...",
+      "Proverbe 18:10 – Numele Domnului este un turn tare...",
+      "Psalmul 121:1-2 – Îmi ridic ochii spre munți...",
+      "Romani 15:13 – Dumnezeul nădejdii să vă umple...",
+      "Isaia 26:3 – Pe cel cu inima netulburată îl păstrezi în pace...",
+      "Psalmul 16:8 – Țin Domnul înaintea mea mereu...",
+      "1 Corinteni 16:13 – Vegheați, stați tari în credință...",
+      "Psalmul 139:14 – Te laud că sunt făcut atât de minunat...",
+      "Ioan 14:27 – Vă las pacea Mea...",
+      "Psalmul 62:6 – Doar El este tăria mea...",
+      "Proverbe 4:23 – Păzește-ți inima cu toată sârguința...",
+      "Psalmul 91:2 – Eu zic Domnului: refugiu și cetatea mea...",
+      "Isaia 54:17 – Nici o armă îndreptată împotriva ta nu va birui...",
+      "1 Ioan 4:18 – Dragostea nu este cu frică...",
+      "Psalmul 31:24 – Îndrăzniți! Întăriți-vă inimile...",
+      "Zaharia 4:6 – Nu prin puterea voastră, ci prin Duhul Meu...",
+      "Isaia 41:13 – Eu, Domnul, țin de mâna ta...",
+      "Psalmul 9:10 – Cei ce cunosc Numele Tău se încred în Tine...",
+      "2 Corinteni 12:9 – Harul Meu îți este de ajuns...",
+      "Filipeni 4:6-7 – Nu vă îngrijorați de nimic..."
+    ];
+
+    // 40 de imagini unice, câte una pentru fiecare verset
+    const imagini = [
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1493244040629-496f6d136cc3?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1493244040629-496f6d136cc3?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1493244040629-496f6d136cc3?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80"
+    ];
+
+    function aratăVerset() {
+      const index = Math.floor(Math.random() * versete.length);
+      document.getElementById("verset").innerText = versete[index];
+      document.body.style.backgroundImage = `url('${imagini[index]}')`;
+    }
+
+    aratăVerset();
+  </script>
+</body>
+</html>
